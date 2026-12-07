@@ -373,7 +373,7 @@ function CloseFlow({
 
 /**
  * Cozy workshop: a large centered photo, a journal-style message, a slightly
- * smaller photo aligned to the right, then a closing line.
+ * smaller centered photo, then a closing line.
  */
 function WorkshopFlow({
   photos,
@@ -401,7 +401,7 @@ function WorkshopFlow({
       />
       <StoryText text={message} from="up" tone="note" reduced={reduced} className="mx-auto mt-8 max-w-md text-center" />
 
-      <div className="mt-12 flex justify-end pr-2 sm:pr-8">
+      <div className="mt-12 flex justify-center">
         <PhotoFrame
           photo={photos[1]}
           reduced={reduced}
