@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --color-ink: #1a1214;
+  --color-cream: #f6efe6;
+  --color-blush: #f4b6c2;
+  --color-petal: #e9899a;
+  --color-gold: #c4a574;
+  --color-paper: #f7f1e8;
+  --color-inktext: #2c2422;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #1a1214;
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #e9899a;
+  color: #1a1214;
+}
+
+:focus-visible {
+  outline: 2px solid #f4b6c2;
+  outline-offset: 3px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.paper {
+  background-color: #f7f1e8;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.75), transparent 46%),
+    linear-gradient(180deg, #fbf7f0 0%, #f3eadf 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 22px 50px rgba(28, 10, 16, 0.28);
+  scrollbar-width: thin;
+  scrollbar-color: #c4a574 transparent;
+}
+
+.env-back {
+  border-radius: 6px 6px 18px 18px;
+  background: linear-gradient(180deg, #c9ae95 0%, #dcc6b0 38%, #e4d1bd 100%);
+  box-shadow:
+    0 34px 70px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.env-front {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 30%),
+    linear-gradient(180deg, #f6ecdf 0%, #e5d0ba 100%);
+  clip-path: polygon(0 34%, 50% 74%, 100% 34%, 100% 100%, 0 100%);
+}
+
+.env-flap {
+  background: linear-gradient(180deg, #fffaf3 0%, #eadccb 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 6px 6px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
