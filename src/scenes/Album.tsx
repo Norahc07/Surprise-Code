@@ -191,7 +191,7 @@ export function Album({ onBack }: AlbumProps) {
         onClick={() => fireworksShow(4)}
       >
         <p className="font-serif text-3xl text-cream italic sm:text-5xl">{closing.title}</p>
-        <p className="mt-3 font-sans text-base text-cream/70">{closing.line}</p>
+        <p className={`mx-auto mt-4 max-w-md ${storyTones.closing}`}>{closing.line}</p>
       </motion.footer>
 
       {photos && (
@@ -206,10 +206,12 @@ export function Album({ onBack }: AlbumProps) {
   );
 }
 
+/**
+ * Two text styles only: one sans font for every message, and a serif italic
+ * for the last message of each section (and the final message of the album).
+ */
 const storyTones = {
   body: "font-sans text-sm leading-relaxed text-cream/80 sm:text-base sm:leading-8",
-  caption: "font-sans text-xs leading-relaxed text-cream/60 italic sm:text-sm",
-  note: "font-serif text-xl leading-snug text-blush italic sm:text-2xl",
   closing: "font-serif text-lg leading-relaxed text-blush italic sm:text-xl",
 };
 
@@ -296,7 +298,13 @@ function StoryPhotos({
       </div>
 
       {afterword ? (
-        <StoryText text={afterword} from="up" reduced={reduced} className="mx-auto mt-12 max-w-md text-center" />
+        <StoryText
+          text={afterword}
+          from="up"
+          tone="closing"
+          reduced={reduced}
+          className="mx-auto mt-12 max-w-md text-center"
+        />
       ) : null}
     </div>
   );
@@ -352,7 +360,13 @@ function CloseFlow({
         <StoryText text={messages[3]} from="right" reduced={reduced} />
       </div>
 
-      <StoryText text={messages[4]} from="up" reduced={reduced} className="mx-auto mt-12 max-w-md text-center" />
+      <StoryText
+        text={messages[4]}
+        from="up"
+        tone={closing ? "body" : "closing"}
+        reduced={reduced}
+        className="mx-auto mt-12 max-w-md text-center"
+      />
       <div className="mt-8 grid grid-cols-2 items-center gap-4 sm:gap-8">
         {photoAt(4, sideClass)}
         {photoAt(5, sideClass)}
@@ -399,7 +413,7 @@ function WorkshopFlow({
         hero
         celebrateOnEnter
       />
-      <StoryText text={message} from="up" tone="note" reduced={reduced} className="mx-auto mt-8 max-w-md text-center" />
+      <StoryText text={message} from="up" reduced={reduced} className="mx-auto mt-8 max-w-md text-center" />
 
       <div className="mt-12 flex justify-center">
         <PhotoFrame
@@ -450,7 +464,7 @@ function SummerFlow({
   return (
     <div className="mx-auto mt-6 max-w-2xl">
       {photo(0, bigClass, { hero: true, celebrateOnEnter: true })}
-      <StoryText text={message} from="up" tone="note" reduced={reduced} className="mx-auto mt-8 max-w-md text-center" />
+      <StoryText text={message} from="up" reduced={reduced} className="mx-auto mt-8 max-w-md text-center" />
 
       <div className="mt-12 grid grid-cols-[1fr_1.2fr] items-start gap-4 sm:gap-8">
         <div className="w-full max-w-[11rem] -rotate-1 justify-self-center sm:max-w-[12.5rem]">{photo(1, "w-full")}</div>
@@ -504,7 +518,13 @@ function BrightFlow({
         <PhotoFrame photo={photos[1]} reduced={reduced} seed={1} className={sideClass} onOpen={() => onOpen(1)} />
         <PhotoFrame photo={photos[2]} reduced={reduced} seed={2} className={sideClass} onOpen={() => onOpen(2)} />
       </div>
-      <StoryText text={message} from="up" reduced={reduced} className="mx-auto mt-8 max-w-md text-center" />
+      <StoryText
+        text={message}
+        from="up"
+        tone={closing ? "body" : "closing"}
+        reduced={reduced}
+        className="mx-auto mt-8 max-w-md text-center"
+      />
 
       <div className="mt-12">
         <PhotoFrame
@@ -574,7 +594,7 @@ function ScrapbookFlow({
       </div>
 
       <div className="mt-14">{photo(3, bigClass)}</div>
-      <StoryText text={caption} from="up" tone="caption" reduced={reduced} className="mx-auto mt-5 max-w-xs text-center" />
+      <StoryText text={caption} from="up" reduced={reduced} className="mx-auto mt-6 max-w-md text-center" />
 
       <div className="mt-14 grid grid-cols-[1.35fr_1fr] items-center gap-4 sm:gap-8">
         <div className="w-full max-w-[16rem] -rotate-1 justify-self-center">{photo(4, "w-full")}</div>
@@ -584,7 +604,7 @@ function ScrapbookFlow({
         </div>
       </div>
 
-      <StoryText text={note} from="up" tone="note" reduced={reduced} className="mx-auto mt-14 max-w-sm text-center" />
+      <StoryText text={note} from="up" reduced={reduced} className="mx-auto mt-14 max-w-md text-center" />
 
       <div className="mt-12 grid grid-cols-2 items-start gap-4 sm:gap-8">
         <div className={`${tile} rotate-2`}>{photo(7, "w-full")}</div>
